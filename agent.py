@@ -1,4 +1,5 @@
 import os 
+import platform 
 from datetime import datetime
 
 from dotenv import load_dotenv
@@ -16,6 +17,9 @@ MODEL = "qwen/qwen3.8-27b"
 def get_time():
     return datetime.now().strftime("%d/%m/%Y %H:%M")
 
+def get_os():
+    return platform.system()
+
 TOOLS = [{
     "type": "function",
     "function":{
@@ -23,9 +27,17 @@ TOOLS = [{
         "description": "Donne la date de l'heure locales du PC",
         "parameters": {"type": "object","properties": {}},
     },
-}]
+},       {
+    "type": "function",
+    "function":{
+        "name": "get_os",
+        "description": "Donne le système d'exploitation du PC",
+        "parameters": {"type": "object","properties": {}},
+    },
+}
+]
 
-FUNCTIONS = {"get_time": get_time}
+FUNCTIONS = {"get_time": get_time , "get_os": get_os}
 
 
 def ask(messages):
